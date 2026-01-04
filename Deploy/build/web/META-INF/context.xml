@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context path="/Deploy">
+  <!-- Database Connection Pool -->
+  <Resource auth="Container" defaultAutoCommit="true" driverClassName="com.mysql.cj.jdbc.Driver" logAbandoned="true" maxIdle="30" maxTotal="100" maxWaitMillis="10000" name="jdbc/sistem_sewa_kostum" password="" removeAbandoned="true" removeAbandonedTimeout="60" testOnBorrow="true" type="javax.sql.DataSource" url="jdbc:mysql://localhost:3306/sistem_sewa_kostum?useUnicode=true&amp;characterEncoding=UTF-8&amp;useSSL=false&amp;serverTimezone=Asia/Jakarta" username="root" validationQuery="SELECT 1"/>
+  <!-- Session Persistence (Optional) -->
+  <Manager className="org.apache.catalina.session.PersistentManager" maxIdleBackup="60" saveOnRestart="true">
+    <Store className="org.apache.catalina.session.FileStore" directory="session"/>
+  </Manager>
+</Context>

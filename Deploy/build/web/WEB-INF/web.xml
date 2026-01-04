@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee 
+         http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd"
+         version="3.1">
+
+    <display-name>Sistem Sewa Kostum</display-name>
+
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+        <welcome-file>index.html</welcome-file>
+    </welcome-file-list>
+
+    <!-- ========== FILTERS ========== -->
+    
+    <!-- Authentication Filter -->
+    <filter>
+        <filter-name>AuthFilter</filter-name>
+        <filter-class>com.sewakostum.filter.AuthFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>AuthFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+    
+    <!-- Role Filter (jika ada) -->
+    <!--
+    <filter>
+        <filter-name>RoleFilter</filter-name>
+        <filter-class>com.sewakostum.filter.RoleFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>RoleFilter</filter-name>
+        <url-pattern>/admin/*</url-pattern>
+    </filter-mapping>
+    -->
+
+    <!-- ========== SERVLETS ========== -->
+    
+    <!-- Login Servlet -->
+    <servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>com.sewakostum.controller.LoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LoginServlet</servlet-name>
+        <url-pattern>/LoginServlet</url-pattern>
+    </servlet-mapping>
+    
+    <!-- Logout Servlet -->
+    <servlet>
+        <servlet-name>LogoutServlet</servlet-name>
+        <servlet-class>com.sewakostum.controller.LogoutServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LogoutServlet</servlet-name>
+        <url-pattern>/LogoutServlet</url-pattern>
+    </servlet-mapping>
+    
+    <!-- Kostum Servlet -->
+    <servlet>
+        <servlet-name>KostumServlet</servlet-name>
+        <servlet-class>com.sewakostum.controller.KostumServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>KostumServlet</servlet-name>
+        <url-pattern>/KostumServlet</url-pattern>
+    </servlet-mapping>
+    
+    <!-- Penyewa Servlet -->
+    <servlet>
+        <servlet-name>PenyewaServlet</servlet-name>
+        <servlet-class>com.sewakostum.controller.PenyewaServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>PenyewaServlet</servlet-name>
+        <url-pattern>/PenyewaServlet</url-pattern>
+    </servlet-mapping>
+    
+    <!-- Transaksi Servlet -->
+    <servlet>
+        <servlet-name>TransaksiServlet</servlet-name>
+        <servlet-class>com.sewakostum.controller.TransaksiServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>TransaksiServlet</servlet-name>
+        <url-pattern>/TransaksiServlet</url-pattern>
+    </servlet-mapping>
+    
+    <!-- Pengembalian Servlet -->
+    <servlet>
+        <servlet-name>PengembalianServlet</servlet-name>
+        <servlet-class>com.sewakostum.controller.PengembalianServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>PengembalianServlet</servlet-name>
+        <url-pattern>/PengembalianServlet</url-pattern>
+    </servlet-mapping>
+    
+    <!-- User Servlet -->
+    <servlet>
+        <servlet-name>UserServlet</servlet-name>
+        <servlet-class>com.sewakostum.controller.UserServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>UserServlet</servlet-name>
+        <url-pattern>/UserServlet</url-pattern>
+    </servlet-mapping>
+
+    <!-- ========== ERROR PAGES ========== -->
+    
+    <error-page>
+        <error-code>404</error-code>
+        <location>/error/404.jsp</location>
+    </error-page>
+    
+    <error-page>
+        <error-code>500</error-code>
+        <location>/error/500.jsp</location>
+    </error-page>
+    
+    <!-- ========== SESSION CONFIGURATION ========== -->
+    
+    <session-config>
+        <session-timeout>30</session-timeout>
+    </session-config>
+
+</web-app>
