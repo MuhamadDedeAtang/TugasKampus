@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HIMA Informatika - Pendaftaran Anggota Baru</title>
+  <meta name="description" content="Website pendaftaran anggota baru HIMA Informatika.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#beranda" class="brand">HIMA Informatika</a>
+      <button id="menuToggle" class="menu-toggle" aria-label="Buka menu" aria-expanded="false">&#9776;</button>
+      <nav id="mainNav" class="main-nav" aria-label="Navigasi utama">
+        <a href="#beranda">Beranda</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#kegiatan">Kegiatan</a>
+        <a href="#pendaftaran">Pendaftaran</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="beranda" class="hero">
+      <div class="container">
+        <h1>Pendaftaran Anggota Baru<br>HIMA Informatika</h1>
+        <p>Bergabunglah bersama kami dan kembangkan potensi, kreativitas, dan jaringan Anda!</p>
+        <a href="#pendaftaran" class="btn btn-light" id="btnHeroDaftar">Daftar Sekarang</a>
+      </div>
+    </section>
+
+    <section id="tentang" class="section">
+      <div class="container">
+        <h2>Profil &amp; Tujuan Organisasi</h2>
+        <div class="grid grid-2">
+          <article class="card">
+            <h3>Profil Organisasi</h3>
+            <p>HIMA Informatika adalah organisasi kemahasiswaan yang menaungi mahasiswa Program Studi Informatika dan Sistem Informasi. Kami menjadi wadah belajar, berkarya, dan berkolaborasi di bidang teknologi.</p>
+          </article>
+          <article class="card">
+            <h3>Tujuan Organisasi</h3>
+            <ul>
+              <li>Meningkatkan keterampilan teknis dan soft skill anggota.</li>
+              <li>Membangun budaya kolaborasi dan inovasi.</li>
+              <li>Menjalin jejaring dengan komunitas dan industri.</li>
+              <li>Memberi kontribusi nyata bagi kampus dan masyarakat.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="kegiatan" class="section section-alt">
+      <div class="container">
+        <h2>Informasi Kegiatan</h2>
+        <div class="grid grid-3">
+          <article class="card">
+            <h3>Workshop Coding</h3>
+            <p>Pelatihan rutin web, mobile, dan data setiap bulan bersama mentor.</p>
+          </article>
+          <article class="card">
+            <h3>Hackathon Internal</h3>
+            <p>Kompetisi membuat solusi digital dalam tim selama 24 jam.</p>
+          </article>
+          <article class="card">
+            <h3>Pengabdian Masyarakat</h3>
+            <p>Pelatihan literasi digital untuk UMKM dan sekolah sekitar kampus.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pendaftaran" class="section">
+      <div class="container narrow">
+        <h2>Formulir Pendaftaran</h2>
+        <p class="muted">Semua kolom bertanda <span class="req">*</span> wajib diisi.</p>
+
+        <div id="notif" class="notif" role="status" aria-live="polite" hidden></div>
+
+        <form id="formDaftar" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="nama">Nama Lengkap <span class="req">*</span></label>
+              <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" autocomplete="name">
+              <small class="error" id="err-nama"></small>
+            </div>
+            <div class="form-group">
+              <label for="nim">NIM <span class="req">*</span></label>
+              <input type="text" id="nim" name="nim" placeholder="Contoh: 2024123456" inputmode="numeric" maxlength="15">
+              <small class="error" id="err-nim"></small>
+            </div>
+            <div class="form-group">
+              <label for="email">Email <span class="req">*</span></label>
+              <input type="email" id="email" name="email" placeholder="contoh@mail.com" autocomplete="email">
+              <small class="error" id="err-email"></small>
+            </div>
+            <div class="form-group">
+              <label for="prodi">Program Studi <span class="req">*</span></label>
+              <select id="prodi" name="prodi">
+                <option value="">-- Pilih Program Studi --</option>
+                <option>Informatika</option>
+                <option>Sistem Informasi</option>
+                <option>Teknik Komputer</option>
+                <option>Desain Komunikasi Visual</option>
+                <option>Lainnya</option>
+              </select>
+              <small class="error" id="err-prodi"></small>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="alasan">Alasan Bergabung <span class="req">*</span></label>
+            <textarea id="alasan" name="alasan" rows="4" maxlength="300" placeholder="Tuliskan alasan Anda ingin bergabung..."></textarea>
+            <div class="row-between">
+              <small class="error" id="err-alasan"></small>
+              <small class="muted" id="counter">0/300</small>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="submit" id="btnDaftar" class="btn btn-primary">Daftar</button>
+            <button type="reset" id="btnReset" class="btn btn-outline">Reset</button>
+          </div>
+        </form>
+
+        <div id="daftarPeserta" class="card" hidden>
+          <h3>Pendaftar Terbaru (tersimpan di browser ini)</h3>
+          <ul id="listPeserta"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="kontak" class="site-footer">
+    <div class="container">
+      <p><strong>Kontak:</strong> hima.informatika@kampus.ac.id &middot; Instagram @hima.informatika</p>
+      <p>&copy; 2026 HIMA Informatika. Hak cipta dilindungi.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
